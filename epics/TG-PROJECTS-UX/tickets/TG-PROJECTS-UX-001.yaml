@@ -1,0 +1,47 @@
+ticket_id: TG-PROJECTS-UX-001
+dispatched_by: master-planner
+goal: Make the Projects Kanban board use the full page when the New Project form is hidden.
+dependencies:
+  - TG-CALENDAR-UX completed
+business_context: Projects is a core planning surface and should not feel cut off or squeezed in the local HTML app.
+user_or_operator_outcome: The user can view and work with project stages across the whole page, while still being able to open the New Project form.
+design_concept: Mirror the Ideas layout behavior: full-width board by default, two-column or stacked layout only while the form is open.
+architecture_boundary: Changes belong to Projects markup/styles/rendering, README, and this epic workspace.
+success_signal: Projects board is full-width by default and the New Project form does not permanently reserve empty space.
+tradeoffs_or_constraints:
+  - Preserve the local-first no-build HTML app.
+  - Keep existing project creation, stage movement, counts, and cards.
+  - Avoid redesigning the project data model.
+allowed_areas:
+  - epics/TG-PROJECTS-UX/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Let the Projects board use the full page when the form is hidden.
+  - Add a form-open layout state for Projects.
+  - Keep Kanban stages horizontally scannable without clipping the board container.
+  - Preserve New Project toggle/cancel behavior.
+non_goals:
+  - Do not add drag-and-drop.
+  - Do not add dependencies or a build system.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Projects board spans the available workspace by default.
+  - Opening New Project shows the form without cutting off the board.
+  - Closing/cancelling New Project restores full-width board.
+  - Syntax checks pass.
+manual_verification_required: true
+manual_verification_steps:
+  - Open Projects and confirm the board uses the full page.
+  - Toggle New Project and confirm the form is reachable.
+  - Cancel New Project and confirm the board returns to full width.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

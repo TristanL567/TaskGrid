@@ -1,0 +1,56 @@
+ticket_id: TG-BACKUP-001
+dispatched_by: master-planner
+goal: Add local JSON export for TaskGrid data.
+dependencies:
+  - TG-LINKING completed
+business_context: A local-only planner needs a low-cost way to preserve data outside browser localStorage.
+user_or_operator_outcome: The user can export a timestamped backup file containing tasks, ideas, projects, groups, tags, and settings.
+design_concept: Backup should be explicit, transparent, and file-based for the MVP.
+architecture_boundary: Changes belong to backup/export UI, serialization helpers, documentation, styles, and this epic workspace.
+success_signal: Export downloads or prepares a valid JSON backup that can be inspected by the user.
+tradeoffs_or_constraints:
+  - Keep backup file format simple JSON.
+  - Do not add cloud storage or remote sync.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-BACKUP/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - .aegis/
+requirements:
+  - Add an Export Data action.
+  - Serialize the full localStorage state with app version metadata.
+  - Use a timestamped filename.
+  - Document the backup format and local-first limitation.
+non_goals:
+  - Do not implement import in this ticket.
+  - Do not add cloud sync, accounts, or encryption.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Export action produces a JSON backup.
+  - Backup includes version metadata and all persisted records.
+  - JSON can be parsed by standard tooling.
+manual_verification_required: true
+manual_verification_steps:
+  - Create sample task, idea, and project data.
+  - Trigger export.
+  - Confirm a JSON backup is produced and contains expected records.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-BACKUP/
+completion_report_required: true
+

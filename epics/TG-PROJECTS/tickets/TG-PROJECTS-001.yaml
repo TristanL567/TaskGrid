@@ -1,0 +1,63 @@
+ticket_id: TG-PROJECTS-001
+dispatched_by: master-planner
+goal: Build the manual Projects Kanban dashboard.
+dependencies:
+  - TG-FOUNDATION completed
+  - TG-INBOX completed
+  - TG-WEEK completed
+business_context: TaskGrid needs a project dashboard so larger efforts can be tracked as personal epics rather than loose tasks.
+user_or_operator_outcome: The user can create projects, see them by stage, manually move project cards, and understand project workload at a glance.
+design_concept: Projects are manually managed Kanban cards with meaningful stages, not automatically inferred from task status.
+architecture_boundary: Changes belong to the Projects UI, project creation/editing, Kanban rendering, local persistence integration, styles, README, and this epic workspace.
+success_signal: The Projects view shows stage columns, supports creating a project, moving a project between stages, and persists the result after refresh.
+tradeoffs_or_constraints:
+  - Project movement is manual only.
+  - Keep the MVP dependency-free and runnable by opening index.html.
+  - Do not build the full Ideas epic or task/project conversion flows here.
+baseline_scope_context:
+  - The repository already contains uncommitted planner and implementation artifacts from TG-FOUNDATION, TG-INBOX, and TG-WEEK on the shared branch.
+  - Pre-existing paths under .aegis/, epics/TG-FOUNDATION/, epics/TG-INBOX/, and epics/TG-WEEK/ are planner-owned baseline context for this dispatch.
+  - TG-PROJECTS workers and validators must treat those baseline paths as must-not-modify, not as automatically ticket-owned changed files.
+  - Scope validation for this ticket should evaluate files modified by the TG-PROJECTS worker or remediation pass, plus TG-PROJECTS planner artifacts.
+allowed_areas:
+  - epics/TG-PROJECTS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - .aegis/
+requirements:
+  - Replace the Projects placeholder with a Kanban dashboard.
+  - Use project stages from the shared domain defaults.
+  - Add a New Project flow with title, goal, deadline, group, tags, and markdown notes.
+  - Show project cards with title, goal, deadline, task count, idea count, and group.
+  - Allow manual project movement between stages.
+  - Persist projects and stage changes in localStorage.
+non_goals:
+  - Do not implement full drag-and-drop if a reliable MVP movement control is needed first.
+  - Do not build full idea conversion, project detail pages, cloud sync, accounts, external calendar sync, or recurring tasks.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Projects view renders columns for Planned, Active, Critical, On Hold, Validation, Done, and Dropped.
+  - New Project creates a persisted project card.
+  - Project cards show title, goal, deadline, task count, idea count, and group.
+  - Moving a project to another stage persists after refresh.
+  - TG-PROJECTS worker/remediation changes stay inside allowed areas and do not modify must_not_touch baseline paths.
+  - The completion report identifies only TG-PROJECTS-owned changed files and explicitly separates pre-existing baseline artifacts from ticket output.
+manual_verification_required: true
+manual_verification_steps:
+  - Open the app and create one project.
+  - Move that project to another stage and refresh.
+  - Confirm the card remains in the selected stage.
+  - Confirm existing Inbox and Week views still render.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-PROJECTS/
+completion_report_required: true

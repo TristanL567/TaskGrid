@@ -1,0 +1,32 @@
+epic_id: TG-PROJECTS
+goal: >
+  Deliver the Projects dashboard as a manual Kanban board with project stages,
+  project cards, and local persistence.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-PROJECTS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - .aegis/
+tickets:
+  - TG-PROJECTS-001
+depends_on_epics:
+  - TG-FOUNDATION
+  - TG-INBOX
+  - TG-WEEK
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

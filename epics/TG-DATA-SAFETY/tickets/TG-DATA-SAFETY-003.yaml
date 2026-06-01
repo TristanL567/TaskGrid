@@ -1,0 +1,67 @@
+ticket_id: TG-DATA-SAFETY-003
+dispatched_by: master-planner
+goal: Add user-facing recovery controls and operator safeguards so stored information can be restored after accidental local overwrite.
+dependencies:
+  - TG-DATA-SAFETY-002 completed
+business_context: Automatic snapshots only protect users if the app makes recovery discoverable and operators avoid clearing data during validation.
+user_or_operator_outcome: The user can restore a recent local snapshot or import backup without losing the current state silently.
+design_concept: Recovery should be deliberate, transparent, and reversible by snapshotting the current state before restore.
+architecture_boundary: Changes belong to recovery UI, snapshot restore helpers, import messaging, operator documentation, and this epic workspace.
+success_signal: The app lists recent snapshots, restores a selected snapshot after confirmation, and documents a safe validation workflow that preserves user data.
+tradeoffs_or_constraints:
+  - Keep restore explicit and confirm before replacing current state.
+  - Snapshot the current state before restoring an older snapshot.
+  - Avoid cluttering the primary planning UI.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-DATA-SAFETY/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+requirements:
+  - Add a recover-from-snapshot UI inside the backup or storage safety area.
+  - List recent snapshots with timestamp, reason, origin, and record counts.
+  - Restore a selected snapshot only after confirmation.
+  - Create a protective snapshot of current state before restoring an older snapshot.
+  - Update README with operator rules for validation: never clear user storage without export or snapshot evidence, prefer test origins or fresh profiles, and record manual data-reset actions in completion reports.
+  - Add manual recovery instructions for users who switched between 127.0.0.1, localhost, file URLs, or different ports.
+non_goals:
+  - Do not add encryption, sync, accounts, or remote storage.
+  - Do not write browser storage to disk automatically.
+  - Do not add an automated end-to-end test framework unless explicitly approved later.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Recent snapshots are visible and understandable.
+  - Restore replaces current state only after confirmation.
+  - Restore preserves the replaced current state as a new snapshot.
+  - README includes concrete prevention and recovery guidance for future epic implementations and validators.
+manual_verification_required: true
+manual_verification_steps:
+  - Create two ideas and a project.
+  - Trigger a protective snapshot through a replacement action.
+  - Change the current state.
+  - Restore the earlier snapshot and confirm the ideas and project return.
+  - Confirm a snapshot of the pre-restore current state was created.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-DATA-SAFETY/
+completion_report_required: true

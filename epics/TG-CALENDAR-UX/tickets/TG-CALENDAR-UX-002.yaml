@@ -1,0 +1,47 @@
+ticket_id: TG-CALENDAR-UX-002
+dispatched_by: master-planner
+goal: Fix Ideas view cutoff and improve the full-interface working space for idea capture and review.
+dependencies:
+  - TG-CALENDAR-UX-001 completed
+business_context: Ideas are a core part of TaskGrid's creative planning workflow, so the interface must not feel cut off or cramped.
+user_or_operator_outcome: The user can work with the Ideas section comfortably in the HTML app without losing the form, filters, or cards off-screen.
+design_concept: Make Ideas responsive and scroll-friendly, giving the library enough width and preventing hidden overflow from clipping cards or controls.
+architecture_boundary: Changes belong to Ideas markup/styles/rendering, README, and this epic workspace.
+success_signal: Ideas form, toolbar, and list remain fully reachable and readable on desktop and narrower browser widths.
+tradeoffs_or_constraints:
+  - Preserve the existing local-first HTML architecture.
+  - Avoid changing data models unless required for display correctness.
+  - Keep the Ideas workflow focused on capture, filtering, markdown preview, and conversion controls.
+allowed_areas:
+  - epics/TG-CALENDAR-UX/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Remove or adjust clipping that cuts off the Ideas interface.
+  - Improve Ideas layout at desktop and narrow widths.
+  - Ensure toolbars and cards wrap without horizontal text overlap.
+  - Keep existing filters, sorting, editing, and conversion controls available.
+non_goals:
+  - Do not redesign Ideas into a separate app.
+  - Do not remove markdown previews or conversion buttons.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Ideas view content is not cut off in the HTML app.
+  - Idea cards and toolbar remain usable at normal desktop width.
+  - Narrow-width layout stacks cleanly.
+  - Syntax checks pass.
+manual_verification_required: true
+manual_verification_steps:
+  - Open Ideas and confirm the full interface is reachable.
+  - Toggle New Idea and confirm the form does not make the library unusable.
+  - Resize/narrow the viewport and confirm controls stack without overlap.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

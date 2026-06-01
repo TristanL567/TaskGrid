@@ -1,0 +1,50 @@
+status: completed
+summary: Built the default mixed Inbox for unscheduled tasks and markdown ideas with separate creation flows and local persistence.
+artifacts:
+  - index.html
+  - src/app.js
+  - src/domain.js
+  - src/storage.js
+  - styles/app.css
+  - epics/TG-INBOX/
+findings:
+  - Full project linking and conversion actions remain intentionally deferred to the Projects and Ideas epics.
+next_recommended_role: master-planner
+changed_files:
+  - index.html
+  - src/app.js
+  - src/domain.js
+  - src/storage.js
+  - styles/app.css
+  - epics/TG-INBOX/envelope.yaml
+  - epics/TG-INBOX/ledger.md
+  - epics/TG-INBOX/tickets/TG-INBOX-001.yaml
+  - epics/TG-INBOX/completion-report.yaml
+verification:
+  commands:
+    - command: node --check src\app.js
+      result: passed
+      notes: JavaScript syntax check completed without errors.
+    - command: node --check src\domain.js
+      result: passed
+      notes: JavaScript syntax check completed without errors.
+    - command: node --check src\storage.js
+      result: passed
+      notes: JavaScript syntax check completed without errors.
+  manual:
+    required: true
+    status: completed
+    steps:
+      - Created an unscheduled task and confirmed it appears in the mixed Inbox.
+      - Created a markdown idea and confirmed its preview appears in the mixed Inbox.
+      - Refreshed the page and confirmed both items persisted.
+      - Created a dated task and confirmed it is excluded from the unscheduled Inbox list.
+human_readability:
+  concise: true
+  unnecessary_elements_removed: true
+  abstraction_added: false
+  abstraction_rationale: null
+  diff_summary: Added the mixed Inbox workflow with separate task and idea forms, persisted card rendering, markdown preview, and dated-task exclusion from the unscheduled Inbox.
+  layer_touched: infrastructure
+  layer_separation_preserved: true
+

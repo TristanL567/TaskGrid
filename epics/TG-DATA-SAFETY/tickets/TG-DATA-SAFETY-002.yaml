@@ -1,0 +1,66 @@
+ticket_id: TG-DATA-SAFETY-002
+dispatched_by: master-planner
+goal: Add automatic local snapshots before actions that can overwrite or replace TaskGrid state.
+dependencies:
+  - TG-DATA-SAFETY-001 completed and checkpoint approved
+business_context: Development and validation often exercise reset/import paths; accidental overwrite should not destroy the only local copy of user data.
+user_or_operator_outcome: Before risky storage actions, the current data is preserved in a recoverable local snapshot.
+design_concept: Backups should happen quietly before destructive actions, while keeping explicit user export available.
+architecture_boundary: Changes belong to storage helpers, backup/import/reset flows, UI messaging, README, and this epic workspace.
+success_signal: Import, restore, reset, malformed-state recovery, and validation reset flows preserve the previous usable state in snapshot storage before replacement.
+tradeoffs_or_constraints:
+  - Keep snapshots in browser-local storage for the MVP.
+  - Limit snapshot count to avoid unbounded localStorage growth.
+  - Prefer JSON-compatible data structures.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-DATA-SAFETY/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+requirements:
+  - Add a snapshot storage key separate from the primary TaskGrid state key.
+  - Save a timestamped snapshot before import replaces state.
+  - Save a timestamped snapshot before any reset or default-state overwrite path.
+  - Store snapshot metadata including reason, origin, record counts, and created timestamp.
+  - Keep only a bounded number of recent snapshots.
+  - Show a concise UI message when a protective snapshot is created.
+non_goals:
+  - Do not add cloud backup or filesystem writes.
+  - Do not change the user-visible backup JSON format unless needed for compatibility metadata.
+  - Do not implement full snapshot browsing or restore in this ticket.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Risky state replacement paths create a snapshot first.
+  - Snapshots use a separate key from `taskgrid.state.v1`.
+  - Snapshot creation does not prevent normal import/reset when storage is available.
+  - Snapshot count is bounded and documented.
+manual_verification_required: true
+manual_verification_steps:
+  - Create at least two ideas.
+  - Trigger import or reset with confirmation.
+  - Confirm the UI reports a protective snapshot was created.
+  - Confirm the snapshot metadata exists in browser storage and includes the prior idea count.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-DATA-SAFETY/
+completion_report_required: true

@@ -1,0 +1,58 @@
+ticket_id: TG-BACKUP-002
+dispatched_by: master-planner
+goal: Add local JSON import with restore safeguards.
+dependencies:
+  - TG-BACKUP-001 completed
+business_context: Export alone is not enough; the user needs a controlled way to restore TaskGrid data after browser storage loss.
+user_or_operator_outcome: The user can import a backup file, review what will happen, and restore local data intentionally.
+design_concept: Restore should be explicit and guarded because it can overwrite the active planning state.
+architecture_boundary: Changes belong to backup/import UI, validation helpers, persistence integration, documentation, styles, and this epic workspace.
+success_signal: A valid backup can restore data, while invalid JSON is rejected without corrupting current state.
+tradeoffs_or_constraints:
+  - Restore can be full replacement for MVP.
+  - Avoid partial merge semantics until there is a stronger data model.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-BACKUP/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - .aegis/
+requirements:
+  - Add an Import Data action.
+  - Validate imported JSON before writing localStorage.
+  - Require explicit confirmation before replacing current data.
+  - Show success and error states.
+non_goals:
+  - Do not build partial merge or conflict resolution.
+  - Do not add cloud sync or scheduled backups.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Valid backup import restores records.
+  - Invalid JSON is rejected without changing current data.
+  - User confirmation is required before replacement.
+  - Refresh after import shows restored data.
+manual_verification_required: true
+manual_verification_steps:
+  - Export data from a sample state.
+  - Reset local data.
+  - Import the backup and confirm records return.
+  - Try invalid JSON and confirm current state is preserved.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-BACKUP/
+completion_report_required: true
+

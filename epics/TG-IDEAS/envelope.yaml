@@ -1,0 +1,34 @@
+epic_id: TG-IDEAS
+goal: >
+  Deliver the dedicated Ideas section for creative markdown capture,
+  organization, filtering, and project sorting.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-IDEAS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - .aegis/
+tickets:
+  - TG-IDEAS-001
+  - TG-IDEAS-002
+depends_on_epics:
+  - TG-FOUNDATION
+  - TG-INBOX
+  - TG-PROJECTS
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

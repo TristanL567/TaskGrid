@@ -1,0 +1,55 @@
+ticket_id: TG-WEEK-001
+dispatched_by: master-planner
+goal: Build the weekly master planner for dated tasks.
+dependencies:
+  - TG-FOUNDATION completed
+  - TG-INBOX completed
+business_context: TaskGrid needs a visual weekly planner so captured tasks can move from Inbox into an execution calendar.
+user_or_operator_outcome: The user can see dated work by day, move between weeks, and keep overdue unfinished work visible.
+design_concept: Use one master calendar with day columns and filters, not separate calendars per group.
+architecture_boundary: Changes belong to the Week UI, date helpers, task rendering, filters, styles, README, and this epic workspace.
+success_signal: Dated tasks appear in the correct day column, older unfinished tasks appear as overdue, and filters narrow the displayed task set.
+tradeoffs_or_constraints:
+  - Keep scheduling date-only with no time blocks.
+  - Do not implement external calendar sync or recurring task logic.
+allowed_areas:
+  - epics/TG-WEEK/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - .aegis/
+requirements:
+  - Replace the Week placeholder with seven day columns.
+  - Add week navigation for previous week, current week, and next week.
+  - Show dated tasks in their assigned day column.
+  - Keep unfinished tasks dated before the visible week in an Overdue section.
+  - Provide filters for group, status, priority, and project.
+  - Persist status changes made from week task cards.
+non_goals:
+  - Do not build the full Projects dashboard or Ideas library.
+  - Do not add time-block scheduling, reminders, external sync, backend services, or recurring tasks.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Week view renders seven day columns for the selected week.
+  - A dated task created from Inbox appears on the correct day in Week view.
+  - A task dated before the selected week and not done/dropped appears in Overdue.
+  - Group, status, priority, and project filters update the visible task cards.
+  - Marking a task done from Week persists after refresh.
+manual_verification_required: true
+manual_verification_steps:
+  - Open the app, create dated tasks, and confirm they render in the Week view.
+  - Create an older unfinished task and confirm it appears in Overdue.
+  - Apply filters and confirm visible cards update.
+  - Mark a task done and refresh to confirm persistence.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-WEEK/
+completion_report_required: true
+

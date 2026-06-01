@@ -1,0 +1,57 @@
+ticket_id: TG-LINKING-002
+dispatched_by: master-planner
+goal: Add manual idea conversion workflows.
+dependencies:
+  - TG-LINKING-001 completed
+business_context: Some ideas should become actionable tasks or projects once they are mature enough.
+user_or_operator_outcome: The user can convert an idea into a task or project without retyping the core content.
+design_concept: Conversion is explicit and manual so creative material is not prematurely forced into execution.
+architecture_boundary: Changes belong to idea conversion UI, data mapping, persistence integration, styles, README, and this epic workspace.
+success_signal: An idea can produce a linked task or project while retaining the original idea record.
+tradeoffs_or_constraints:
+  - Keep conversion one-way for MVP.
+  - Preserve the original idea unless the user manually changes it later.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-LINKING/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - .aegis/
+requirements:
+  - Add Convert to Task from an idea card/detail surface.
+  - Add Convert to Project from an idea card/detail surface.
+  - Map title, notes, tags, and linked project where applicable.
+  - Persist created task or project and retain the original idea.
+non_goals:
+  - Do not add automatic conversion.
+  - Do not delete source ideas automatically.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Convert to Task creates a persisted task with mapped content.
+  - Convert to Project creates a persisted project with mapped content.
+  - Source idea remains available after conversion.
+  - Refresh preserves converted records and source idea.
+manual_verification_required: true
+manual_verification_steps:
+  - Create an idea with markdown notes and tags.
+  - Convert it to a task and confirm the task exists.
+  - Convert it to a project and confirm the project exists.
+  - Refresh and confirm all records persist.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-LINKING/
+completion_report_required: true
+

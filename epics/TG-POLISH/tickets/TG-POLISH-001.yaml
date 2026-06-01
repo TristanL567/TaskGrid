@@ -1,0 +1,59 @@
+ticket_id: TG-POLISH-001
+dispatched_by: master-planner
+goal: Harden validation, empty states, and error handling across the MVP.
+dependencies:
+  - TG-BACKUP completed
+business_context: Before relying on TaskGrid day to day, the MVP needs robust form validation and predictable failure states.
+user_or_operator_outcome: The user gets clear feedback when input is missing or invalid, and existing data is not silently damaged.
+design_concept: Polish should reduce friction and ambiguity without adding major new product surface.
+architecture_boundary: Changes belong to validation helpers, empty/error states, UI messaging, docs, styles, and this epic workspace.
+success_signal: Common invalid actions are handled gracefully and the app remains usable with empty or malformed local data.
+tradeoffs_or_constraints:
+  - Keep validation client-side.
+  - Avoid large refactors unless required for correctness.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-POLISH/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - .aegis/
+requirements:
+  - Add validation for required form fields.
+  - Add useful empty states for Inbox, Week, Projects, and Ideas.
+  - Handle malformed localStorage without crashing.
+  - Add a lightweight manual regression checklist.
+non_goals:
+  - Do not add a build system unless required.
+  - Do not add automated browser test infrastructure unless explicitly approved later.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Required fields show clear validation feedback.
+  - Empty views provide useful next actions.
+  - Malformed localStorage falls back safely or offers reset.
+  - README documents manual validation flow.
+manual_verification_required: true
+manual_verification_steps:
+  - Submit forms with missing required fields and confirm feedback.
+  - Reset data and inspect empty states.
+  - Simulate malformed localStorage and confirm app does not crash.
+  - Run a basic cross-view regression pass.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-POLISH/
+completion_report_required: true
+

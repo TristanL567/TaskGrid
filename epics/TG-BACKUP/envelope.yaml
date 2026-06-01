@@ -1,0 +1,41 @@
+epic_id: TG-BACKUP
+goal: >
+  Add local import, export, and backup workflows so the single-device MVP is
+  safer to use without cloud sync.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-BACKUP/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - .aegis/
+tickets:
+  - TG-BACKUP-001
+  - TG-BACKUP-002
+depends_on_epics:
+  - TG-FOUNDATION
+  - TG-INBOX
+  - TG-WEEK
+  - TG-PROJECTS
+  - TG-IDEAS
+  - TG-TASK-DETAILS
+  - TG-LINKING
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

@@ -1,0 +1,44 @@
+ticket_id: TG-FOUNDATION-001
+dispatched_by: master-planner
+goal: Create the local-first TaskGrid app foundation for a simple PC-only HTML MVP.
+dependencies: []
+business_context: TaskGrid needs a low-cost single-device foundation before richer planning workflows can be built.
+user_or_operator_outcome: The user can open a local HTML app, navigate between MVP areas, and keep data in browser-local storage.
+design_concept: Keep the foundation simple, browser-native, and extensible for Inbox, Week, Projects, and Ideas screens.
+architecture_boundary: Changes belong to the app shell, shared domain defaults, local storage helper, styles, README, and this epic workspace.
+success_signal: Opening index.html shows a TaskGrid app shell with default navigation and initialized local data support.
+tradeoffs_or_constraints:
+  - No backend, account system, external calendar sync, build step, or paid service.
+  - Use browser localStorage for the first MVP persistence layer.
+allowed_areas:
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-INBOX/
+requirements:
+  - Create a simple HTML app shell that defaults to Inbox.
+  - Define shared defaults for groups, task statuses, priorities, and project stages.
+  - Add browser-local persistence helpers.
+  - Keep implementation dependency-free and runnable by opening index.html.
+non_goals:
+  - Do not add backend services, package managers, or external calendar integration.
+  - Do not implement full Week, Projects, or Ideas epics beyond navigation placeholders.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - index.html loads the app shell and navigation.
+  - Shared JavaScript modules define app defaults and localStorage persistence.
+  - README documents the local-first MVP direction and how to run it.
+  - Changed files stay inside allowed areas.
+manual_verification_required: true
+manual_verification_steps:
+  - Open index.html in a browser and confirm the app shell renders.
+  - Confirm Inbox is the default visible screen.
+verification_commands:
+  - git diff -- README.md index.html src/ styles/ epics/TG-FOUNDATION/ .aegis/
+completion_report_required: true
+

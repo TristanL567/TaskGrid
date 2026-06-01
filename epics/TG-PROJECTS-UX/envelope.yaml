@@ -1,0 +1,26 @@
+epic_id: TG-PROJECTS-UX
+goal: >
+  Fix Projects view cutoff by letting the Kanban board use the full page when
+  the New Project form is hidden, while preserving the form workflow.
+branch: codex-tg-projects-ux
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-PROJECTS-UX/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - .aegis/
+depends_on_epics:
+  - TG-CALENDAR-UX
+tickets:
+  - TG-PROJECTS-UX-001
+merge_policy:
+  strategy: no_merge_requested
+  base: main
+  requires_epic_validator: true
+  requires_human_approval: false
