@@ -1,0 +1,66 @@
+ticket_id: TG-EPIC-PIPELINE-005
+dispatched_by: master-planner
+goal: Expand the Ideas workflow into a more spacious creative surface while preserving links into Epics and tickets.
+dependencies:
+  - TG-EPIC-PIPELINE-004 completed
+business_context: Ideas are novel solutions and need more room for exploration than execution tickets.
+user_or_operator_outcome: The user has a larger creative workspace for idea capture, shaping, and later promotion into Epic work.
+design_concept: Ideas remain exploratory; they can connect to Epics or become idea-type tickets, but the creative writing space should not feel cramped.
+architecture_boundary: Changes belong to Ideas UI, idea detail/editing, conversion/linking controls, styles, docs, and this epic workspace.
+success_signal: Ideas have a larger writing/review area, useful creative metadata, and clear paths to link or promote them without losing source notes.
+tradeoffs_or_constraints:
+  - Preserve source ideas after conversion or linking.
+  - Avoid turning Ideas into a full document editor.
+  - Keep markdown-friendly capture.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+requirements:
+  - Increase usable space for idea writing and review.
+  - Preserve markdown capture and preview.
+  - Add clearer creative metadata such as status, meta group, linked Epic, tags, and optional promotion path.
+  - Allow an Idea to be linked to an Epic or promoted into an idea-type ticket while keeping the source Idea.
+  - Update README with the distinction between Ideas as creative notes and idea-type tickets inside Epics.
+non_goals:
+  - Do not add collaborative editing.
+  - Do not add rich-text editing or external document storage.
+  - Do not delete source ideas as part of promotion.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Ideas view provides a larger, comfortable creative writing/review surface.
+  - Ideas can retain source content when linked or promoted.
+  - Idea metadata aligns with editable meta groups and Epics.
+  - README explains the creative Idea workflow.
+manual_verification_required: true
+manual_verification_steps:
+  - Create a long markdown Idea and confirm it is comfortable to edit and review.
+  - Link the Idea to an Epic.
+  - Promote the Idea to an idea-type Epic ticket.
+  - Confirm the original Idea remains available after promotion.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-EPIC-PIPELINE/
+completion_report_required: true

@@ -1,0 +1,66 @@
+ticket_id: TG-EPIC-PIPELINE-004
+dispatched_by: master-planner
+goal: Extend Calendar planning so it can show Epic tickets and custom entries unrelated to Epics.
+dependencies:
+  - TG-EPIC-PIPELINE-003 completed and checkpoint approved
+business_context: The Calendar should plan the actual execution work, whether it belongs to an Epic or is a standalone commitment.
+user_or_operator_outcome: The user can schedule individual Epic tickets or create custom calendar entries that are unrelated to any Epic.
+design_concept: Calendar is the day-level execution surface; Epics are project containers; custom entries cover appointments or one-off work.
+architecture_boundary: Changes belong to calendar domain data, ticket/custom-entry creation, calendar rendering, filters, docs, styles, and this epic workspace.
+success_signal: Calendar day columns display both Epic-linked tickets and unrelated custom entries, with clear labels and persistence.
+tradeoffs_or_constraints:
+  - Keep custom entries lightweight.
+  - Avoid forcing every calendar item into an Epic.
+  - Preserve current task/date behavior through migration or compatibility handling.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+requirements:
+  - Add or adapt ticket records so they can belong to an Epic and have type user-story, bug, feature, or idea.
+  - Allow calendar assignment for individual Epic tickets.
+  - Add custom calendar entries that do not require an Epic.
+  - Clearly distinguish Epic tickets from custom entries in Calendar cards.
+  - Preserve filtering by meta group where applicable.
+non_goals:
+  - Do not add recurring events.
+  - Do not integrate with external calendar providers.
+  - Do not implement notifications.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Calendar can show an Epic-linked ticket on a selected day.
+  - Calendar can show a custom non-Epic entry on a selected day.
+  - Both persist after refresh.
+  - UI clearly identifies type, Epic linkage when present, and meta group where relevant.
+manual_verification_required: true
+manual_verification_steps:
+  - Create an Epic ticket and schedule it to a day.
+  - Create a custom calendar entry unrelated to an Epic.
+  - Refresh and confirm both remain on the correct day.
+  - Confirm filters do not hide custom entries unexpectedly.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-EPIC-PIPELINE/
+completion_report_required: true

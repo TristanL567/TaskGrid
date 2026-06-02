@@ -1,0 +1,65 @@
+ticket_id: TG-EPIC-PIPELINE-001
+dispatched_by: master-planner
+goal: Plan and implement the domain migration from Projects to Epics, including ticket taxonomy definitions.
+dependencies:
+  - TG-DATA-SAFETY completed
+business_context: The app is shifting from generic project tracking to an intentional project-development pipeline where Epics own typed work.
+user_or_operator_outcome: The user sees Epics instead of Projects, with clear definitions for user-stories, bugs, features, and ideas.
+design_concept: Epics are project containers; each Epic can contain tickets typed as user-story, bug, feature, or idea.
+architecture_boundary: Changes belong to domain defaults, storage normalization/migration, labels, documentation, and this epic workspace.
+success_signal: Existing project data loads as epics, project labels are replaced by epic labels, and ticket type definitions are documented.
+tradeoffs_or_constraints:
+  - Preserve existing local data through a backwards-compatible migration.
+  - Keep the migration local-only.
+  - Do not remove Ideas as a creative surface; idea ticket type and Ideas library must remain distinct concepts.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+requirements:
+  - Rename user-facing Project/Projects language to Epic/Epics.
+  - Preserve legacy `projects` data by normalizing or migrating it into the Epic model.
+  - Define ticket types: user-story as a specific need, bug as a defect, feature as an enhancement, and idea as a novel solution.
+  - Ensure tasks, ideas, and existing project links can still resolve against the renamed Epic concept.
+  - Update README with the new product vocabulary and migration behavior.
+non_goals:
+  - Do not build the full Kanban board redesign in this ticket.
+  - Do not add calendar scheduling changes in this ticket.
+  - Do not add the expanded Ideas creative workspace in this ticket.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Existing project records appear as Epics after loading.
+  - User-facing labels consistently use Epic/Epics where project-development containers are meant.
+  - Ticket type definitions are visible in docs or UI copy.
+  - No data is discarded during normalization.
+manual_verification_required: true
+manual_verification_steps:
+  - Load a state with existing projects and confirm they appear as Epics.
+  - Confirm old links still show under the corresponding Epic.
+  - Confirm visible labels no longer call the main project-development section Projects.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-EPIC-PIPELINE/
+completion_report_required: true

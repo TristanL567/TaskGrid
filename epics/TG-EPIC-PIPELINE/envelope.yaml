@@ -1,0 +1,47 @@
+epic_id: TG-EPIC-PIPELINE
+goal: >
+  Replace the Projects section with an Epics project-development pipeline:
+  Epics are project containers on a Kanban board, each containing tickets typed
+  as user-story, bug, feature, or idea, with editable meta groups, calendar
+  ticket planning, and a more spacious creative Ideas workflow.
+branch: codex-tg-epic-pipeline
+base: main
+autonomy_policy: checkpointed
+human_checkpoint_tickets:
+  - TG-EPIC-PIPELINE-001
+  - TG-EPIC-PIPELINE-003
+epic_allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+tickets:
+  - TG-EPIC-PIPELINE-001
+  - TG-EPIC-PIPELINE-002
+  - TG-EPIC-PIPELINE-003
+  - TG-EPIC-PIPELINE-004
+  - TG-EPIC-PIPELINE-005
+depends_on_epics:
+  - TG-DATA-SAFETY
+merge_policy:
+  strategy: no_merge_requested
+  base: main
+  requires_epic_validator: true
+  requires_human_approval: true

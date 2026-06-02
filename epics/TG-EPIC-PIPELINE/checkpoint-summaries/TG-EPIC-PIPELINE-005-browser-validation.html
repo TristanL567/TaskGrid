@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>TG-EPIC-PIPELINE-005 Browser Validation</title>
+  </head>
+  <body>
+    <pre id="result">pending</pre>
+    <iframe id="app-frame" src="/index.html" style="width:1280px;height:960px"></iframe>
+    <script>
+      const result = document.querySelector("#result");
+      const frame = document.querySelector("#app-frame");
+
+      function waitFrameLoad() {
+        return new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+      }
+
+      function click(documentRef, selector) {
+        documentRef.querySelector(selector).click();
+      }
+
+      function setValue(documentRef, selector, value) {
+        const element = documentRef.querySelector(selector);
+        element.value = value;
+        element.dispatchEvent(new Event("input", { bubbles: true }));
+        element.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      async function run() {
+        await waitFrameLoad();
+        const appWindow = frame.contentWindow;
+        appWindow.localStorage.clear();
+        appWindow.location.reload();
+        await waitFrameLoad();
+
+        const appDocument = frame.contentDocument;
+        const suffix = Date.now().toString(36);
+        const epicTitle = `Creative Epic ${suffix}`;
+        const ideaTitle = `Long markdown idea ${suffix}`;
+        const longMarkdown = [
+          "# Problem shape",
+          "",
+          "This Idea stays as a creative source note while the execution ticket is created separately.",
+          "",
+          "## Exploration",
+          "",
+          "- Preserve the source note.",
+          "- Link to an Epic.",
+          "- Promote into an idea-type Epic ticket.",
+          "",
+          "**Signal:** the markdown preview remains readable and the source Idea remains available.",
+        ].join("\n");
+
+        click(appDocument, '[data-view="projects"]');
+        click(appDocument, "#new-project-toggle");
+        setValue(appDocument, '#project-form input[name="title"]', epicTitle);
+        setValue(appDocument, '#project-form textarea[name="goal"]', "Validate Ideas promotion.");
+        appDocument.querySelector("#project-form").requestSubmit();
+
+        click(appDocument, '[data-view="ideas"]');
+        click(appDocument, "#new-idea-toggle");
+        setValue(appDocument, '#ideas-form input[name="title"]', ideaTitle);
+        setValue(appDocument, '#ideas-form input[name="project"]', epicTitle);
+        setValue(appDocument, '#ideas-form select[name="promotionPath"]', "promote-ticket");
+        setValue(appDocument, '#ideas-form input[name="tags"]', "creative, validation");
+        setValue(appDocument, '#ideas-form textarea[name="body"]', longMarkdown);
+        appDocument.querySelector("#ideas-form").requestSubmit();
+
+        const ideaCard = Array.from(appDocument.querySelectorAll(".idea-card"))
+          .find((card) => card.textContent.includes(ideaTitle));
+        ideaCard.querySelector("button").click();
+
+        const detailTextarea = appDocument.querySelector('#idea-detail-form textarea[name="body"]');
+        const detailPreview = appDocument.querySelector("#idea-detail-preview");
+        const detailHasLongEditor = detailTextarea.rows >= 18;
+        const previewPreservesMarkdown = detailPreview.textContent.includes("Problem shape")
+          && detailPreview.textContent.includes("Signal:");
+        appDocument.querySelector("#idea-detail-promote").click();
+
+        const sourceIdeaAfterPromote = Array.from(appDocument.querySelectorAll(".idea-card"))
+          .find((card) => card.textContent.includes(ideaTitle));
+        click(appDocument, '[data-view="projects"]');
+        const epicCard = Array.from(appDocument.querySelectorAll(".project-card"))
+          .find((card) => card.textContent.includes(epicTitle));
+        const ideaTicketRow = Array.from(epicCard.querySelectorAll(".epic-item-row"))
+          .find((row) => row.textContent.includes(ideaTitle));
+        const saved = JSON.parse(appWindow.localStorage.getItem("taskgrid.state.v1"));
+        const savedIdea = saved.ideas.find((idea) => idea.title === ideaTitle);
+
+        result.textContent = JSON.stringify({
+          epicTitle,
+          ideaTitle,
+          detailHasLongEditor,
+          previewPreservesMarkdown,
+          sourceIdeaStillVisible: Boolean(sourceIdeaAfterPromote),
+          ideaTicketCreated: Boolean(ideaTicketRow),
+          ideaTicketTypeVisible: ideaTicketRow?.textContent.includes("Idea") ?? false,
+          savedIdeaStillExists: Boolean(savedIdea),
+          savedIdeaPromotionPath: savedIdea?.promotionPath ?? null,
+          savedIdeaPromotedToEpicItemId: savedIdea?.promotedToEpicItemId ?? null,
+          savedEpicItemSourceIdeaId: saved.projects
+            .flatMap((project) => project.items || [])
+            .find((item) => item.title === ideaTitle)?.sourceIdeaId ?? null,
+        }, null, 2);
+      }
+
+      run().catch((error) => {
+        result.textContent = error.stack || error.message;
+      });
+    </script>
+  </body>
+</html>

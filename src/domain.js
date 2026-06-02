@@ -1,36 +1,50 @@
 (function initDomain(global) {
   const STORAGE_KEY = "taskgrid.state.v1";
+  const SNAPSHOT_STORAGE_KEY = "taskgrid.snapshots.v1";
 
   const DEFAULT_GROUPS = [
+    { id: "academic", name: "Academic", color: "#8a5a9e" },
     { id: "private", name: "Private", color: "#2f7d6d" },
     { id: "work", name: "Work", color: "#4d6fb3" },
-    { id: "academic", name: "Academic", color: "#8a5a9e" },
   ];
 
   const TASK_STATUSES = ["Planned", "In Progress", "Done", "On Hold", "Dropped"];
   const TASK_PRIORITIES = ["Normal", "High", "Critical"];
   const IDEA_STATUSES = ["Captured", "Exploring", "Parked", "Ready"];
-  const PROJECT_STAGES = [
-    "Planned",
-    "Active",
-    "Critical",
-    "On Hold",
+  const EPIC_STAGES = [
+    "Intake",
+    "Shaping",
+    "Ready",
+    "Building",
     "Validation",
     "Done",
-    "Dropped",
+    "Parked",
+  ];
+  const PROJECT_STAGES = EPIC_STAGES;
+  const EPIC_ITEM_STATUSES = ["Open", "In Progress", "Done"];
+  const TICKET_TYPES = [
+    { id: "user-story", name: "User story", description: "A specific need" },
+    { id: "bug", name: "Bug", description: "A defect" },
+    { id: "feature", name: "Feature", description: "An enhancement" },
+    { id: "idea", name: "Idea", description: "A novel solution" },
   ];
 
   function createInitialState() {
+    const epics = [];
+
     return {
       version: 1,
       metadata: {
         lastSavedAt: null,
       },
-      groups: DEFAULT_GROUPS,
-      projectStages: PROJECT_STAGES,
+      groups: DEFAULT_GROUPS.map((group) => ({ ...group })),
+      epicStages: [...EPIC_STAGES],
+      projectStages: [...EPIC_STAGES],
       tasks: [],
       ideas: [],
-      projects: [],
+      calendarEntries: [],
+      epics,
+      projects: epics,
     };
   }
 
@@ -82,11 +96,15 @@
 
   global.TaskGridDomain = {
     STORAGE_KEY,
+    SNAPSHOT_STORAGE_KEY,
     DEFAULT_GROUPS,
     TASK_STATUSES,
     TASK_PRIORITIES,
     IDEA_STATUSES,
+    EPIC_STAGES,
+    EPIC_ITEM_STATUSES,
     PROJECT_STAGES,
+    TICKET_TYPES,
     createInitialState,
     createId,
     toDateKey,
