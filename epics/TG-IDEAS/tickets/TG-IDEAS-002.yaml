@@ -1,0 +1,56 @@
+ticket_id: TG-IDEAS-002
+dispatched_by: master-planner
+goal: Add idea organization controls for tags, projects, status, and sorting.
+dependencies:
+  - TG-IDEAS-001 completed
+business_context: Ideas should support creative capture while still becoming retrievable and project-oriented over time.
+user_or_operator_outcome: The user can filter and sort ideas by tags, project, and status without turning every idea into a task.
+design_concept: Organize creativity with light structure: tags, project association, status, and sort controls.
+architecture_boundary: Changes belong to Ideas filters, idea metadata handling, local persistence integration, styles, README, and this epic workspace.
+success_signal: The Ideas view can be narrowed by project, tag, and status, and sorted in a way that supports review sessions.
+tradeoffs_or_constraints:
+  - Keep controls simple and manual.
+  - Avoid automatic classification or AI features.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-IDEAS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - .aegis/
+requirements:
+  - Add Ideas filters for project, tags, and status.
+  - Add sorting for newest, oldest, title, and project.
+  - Allow updating an idea's tags, linked project, and status.
+  - Persist organization changes after refresh.
+non_goals:
+  - Do not build conversion workflows here.
+  - Do not build project detail pages.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Filtering by project narrows visible idea cards.
+  - Filtering by tag narrows visible idea cards.
+  - Filtering by status narrows visible idea cards.
+  - Sorting changes card order.
+  - Metadata edits persist after refresh.
+manual_verification_required: true
+manual_verification_steps:
+  - Create at least two ideas with different tags/projects/statuses.
+  - Apply each filter and confirm visible cards update.
+  - Change sort order and confirm card order changes.
+  - Refresh and confirm metadata persists.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-IDEAS/
+completion_report_required: true
+

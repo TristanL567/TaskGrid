@@ -1,0 +1,47 @@
+ticket_id: TG-INBOX-001
+dispatched_by: master-planner
+goal: Build the default mixed Inbox for unscheduled tasks and markdown ideas.
+dependencies:
+  - TG-FOUNDATION completed
+business_context: The Inbox is TaskGrid's default command center for replacing scattered to-dos and loose notes.
+user_or_operator_outcome: The user can capture tasks and ideas separately, review them in one mixed inbox, and classify them for later planning.
+design_concept: Keep capture fast, mixed, and structured enough to support later Week, Projects, and Ideas workflows.
+architecture_boundary: Changes belong to the Inbox UI, card rendering, form handling, and local persistence integration.
+success_signal: The default screen shows a mixed inbox where separate task and idea forms create persistent cards with useful summaries.
+tradeoffs_or_constraints:
+  - Unscheduled tasks remain in Inbox until assigned a date.
+  - Ideas support markdown preview but remain lightweight for MVP.
+allowed_areas:
+  - epics/TG-INBOX/
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - .aegis/
+requirements:
+  - Inbox is the default screen.
+  - Provide separate New Task and New Idea flows.
+  - Show task and idea items in one mixed list.
+  - Task cards show title, group, priority, status, date, and project.
+  - Idea cards show title, tags, linked project, and markdown preview.
+  - Persist created items with browser localStorage.
+non_goals:
+  - Do not add cloud sync, accounts, external calendar integration, or mobile deployment.
+  - Do not build the full Week, Projects, or Ideas epics.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - New Task creates an unscheduled task card in the mixed inbox.
+  - New Idea creates a markdown-backed idea card in the mixed inbox.
+  - Refreshing the page preserves created items.
+  - Dated tasks no longer appear in the unscheduled Inbox list.
+manual_verification_required: true
+manual_verification_steps:
+  - Open index.html and create one task and one idea.
+  - Refresh and confirm both items persist.
+  - Assign a date to a task and confirm it leaves the unscheduled inbox.
+verification_commands:
+  - git diff -- index.html src/ styles/ epics/TG-INBOX/
+completion_report_required: true
+

@@ -1,0 +1,59 @@
+ticket_id: TG-LINKING-001
+dispatched_by: master-planner
+goal: Strengthen task/project and idea/project linking across views.
+dependencies:
+  - TG-PROJECTS completed
+  - TG-IDEAS completed
+  - TG-TASK-DETAILS completed
+business_context: TaskGrid should make projects useful by showing their related tasks and ideas, not just standalone cards.
+user_or_operator_outcome: The user can assign tasks and ideas to projects and see project workload reflected consistently.
+design_concept: Projects are planning containers that collect tasks, ideas, goals, deadlines, and status context.
+architecture_boundary: Changes belong to linking controls, project summaries, project card counts, cross-view rendering, styles, README, and this epic workspace.
+success_signal: Assigning tasks and ideas to a project updates project cards and related filters after refresh.
+tradeoffs_or_constraints:
+  - Keep linking manual.
+  - Do not build full project detail pages unless needed for the MVP linking surface.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-LINKING/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - .aegis/
+requirements:
+  - Ensure task project assignment is editable from task detail flow.
+  - Ensure idea project assignment is editable from Ideas.
+  - Update project cards with accurate linked task and idea counts.
+  - Add project-based filtering where relevant.
+non_goals:
+  - Do not add cloud sync, accounts, or collaboration.
+  - Do not add automatic project inference.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Assigning a task to a project updates the project task count.
+  - Assigning an idea to a project updates the project idea count.
+  - Project filters show linked records consistently.
+  - Refresh preserves links and counts.
+manual_verification_required: true
+manual_verification_steps:
+  - Create a project, task, and idea.
+  - Link the task and idea to the project.
+  - Confirm project counts update.
+  - Refresh and confirm links and counts persist.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-LINKING/
+completion_report_required: true
+

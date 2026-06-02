@@ -1,0 +1,56 @@
+ticket_id: TG-TASK-DETAILS-002
+dispatched_by: master-planner
+goal: Add task status notes and lightweight review affordances.
+dependencies:
+  - TG-TASK-DETAILS-001 completed
+business_context: The user wants projects and tasks to carry status notes so planning decisions are not lost.
+user_or_operator_outcome: The user can record why a task is active, blocked, critical, done, on hold, or dropped.
+design_concept: Status notes add context without turning TaskGrid into a heavy issue tracker.
+architecture_boundary: Changes belong to task notes/status UI, rendering, persistence integration, styles, README, and this epic workspace.
+success_signal: Status notes are editable, visible where useful, and persist after refresh.
+tradeoffs_or_constraints:
+  - Keep notes free-form markdown or plain text.
+  - Do not add comments, collaboration, or history logs.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-TASK-DETAILS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - .aegis/
+requirements:
+  - Add status notes to task detail/edit flow.
+  - Show a concise status note preview on task cards when present.
+  - Persist status notes after refresh.
+  - Keep card layout readable in Inbox and Week.
+non_goals:
+  - Do not add status history timelines.
+  - Do not add notifications.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - A task can save a status note.
+  - The note is visible from the task card or detail surface.
+  - Refresh preserves the note.
+  - Inbox and Week layouts remain usable.
+manual_verification_required: true
+manual_verification_steps:
+  - Add a status note to a task.
+  - Confirm the note preview/detail appears.
+  - Refresh and confirm the note persists.
+  - Check both Inbox and Week card layouts.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-TASK-DETAILS/
+completion_report_required: true
+

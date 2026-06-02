@@ -1,0 +1,39 @@
+ticket_id: TG-CONVERSION-CALENDAR-BUGS-003
+dispatched_by: master-planner
+goal: Add Create Task controls to each Calendar day column.
+dependencies:
+  - TG-CONVERSION-CALENDAR-BUGS-002 completed
+business_context: Calendar planning should support direct task capture on a date without detouring through another view.
+user_or_operator_outcome: The user can click Create Task on a date and add a dated task to that day quickly.
+design_concept: Add a simple day-level action that creates a dated task with existing defaults and keeps the user in Calendar.
+architecture_boundary: Changes belong to Calendar rendering, task creation helpers, styles, README, and this epic workspace.
+success_signal: Each day column has a Create Task button that creates exactly one dated task and rerenders that day.
+tradeoffs_or_constraints:
+  - Keep local-first no-build architecture.
+  - Avoid complex modal infrastructure unless already present.
+allowed_areas:
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Render a Create Task button in every Calendar day column.
+  - Create dated tasks directly from that day action.
+  - Use existing defaults for group, priority, status, tags, notes, and project.
+  - Avoid creating empty-title tasks.
+non_goals:
+  - Do not add drag-and-drop scheduling.
+  - Do not add external calendar integration.
+acceptance_criteria:
+  - Button appears in each day column.
+  - Creating a task adds it to the chosen date.
+  - Cancel/empty input does not create a task.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

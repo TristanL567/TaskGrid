@@ -1,0 +1,59 @@
+ticket_id: TG-TASK-DETAILS-001
+dispatched_by: master-planner
+goal: Add task editing and detail panels.
+dependencies:
+  - TG-FOUNDATION completed
+  - TG-INBOX completed
+  - TG-WEEK completed
+  - TG-PROJECTS completed
+business_context: TaskGrid tasks need to evolve after capture as priorities, dates, statuses, projects, and notes change.
+user_or_operator_outcome: The user can open a task, edit its core planning fields, and see the changes reflected across Inbox and Week.
+design_concept: Task cards stay scannable, while a focused detail/edit surface handles deeper changes.
+architecture_boundary: Changes belong to task detail UI, task update handling, persistence integration, styles, README, and this epic workspace.
+success_signal: Editing a task updates the same task everywhere it appears and persists after refresh.
+tradeoffs_or_constraints:
+  - Keep editing local and single-user.
+  - Prefer a simple modal or side panel over a full routed page for MVP.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-TASK-DETAILS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - .aegis/
+requirements:
+  - Add a task detail/edit surface reachable from task cards.
+  - Allow editing title, group, priority, status, date, project, tags, and notes.
+  - Persist edits to localStorage.
+  - Ensure edited tasks update in Inbox and Week views.
+non_goals:
+  - Do not add recurring tasks, reminders, or time-of-day scheduling.
+  - Do not add cloud sync or accounts.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Opening a task shows its current fields.
+  - Editing fields updates the card after save.
+  - Date edits move the task between Inbox and Week as appropriate.
+  - Refreshing preserves edits.
+manual_verification_required: true
+manual_verification_steps:
+  - Create an unscheduled task.
+  - Open it, edit title, date, priority, status, project, tags, and notes.
+  - Confirm it moves from Inbox to Week when dated.
+  - Refresh and confirm edits persist.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-TASK-DETAILS/
+completion_report_required: true
+

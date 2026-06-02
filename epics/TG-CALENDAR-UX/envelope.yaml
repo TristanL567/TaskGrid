@@ -1,0 +1,30 @@
+epic_id: TG-CALENDAR-UX
+goal: >
+  Improve the planning UI by making the calendar the clear primary planning
+  surface, moving carry-forward out of the immediate top layout, and fixing
+  cutoff/comfort issues in the Ideas interface.
+branch: codex-tg-calendar-ux
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-CALENDAR-UX/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - .aegis/
+depends_on_epics:
+  - TG-LINKING
+  - TG-BACKUP
+  - TG-POLISH
+tickets:
+  - TG-CALENDAR-UX-001
+  - TG-CALENDAR-UX-002
+merge_policy:
+  strategy: no_merge_requested
+  base: main
+  requires_epic_validator: true
+  requires_human_approval: false

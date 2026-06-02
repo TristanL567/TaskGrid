@@ -1,0 +1,27 @@
+epic_id: TG-FOUNDATION
+goal: >
+  Establish the local-first TaskGrid MVP foundation with a simple HTML app
+  shell, shared domain defaults, browser-local persistence, and baseline views.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-INBOX/
+tickets:
+  - TG-FOUNDATION-001
+depends_on_epics: []
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

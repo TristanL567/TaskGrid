@@ -1,0 +1,36 @@
+epic_id: TG-TASK-DETAILS
+goal: >
+  Add task editing and detail workflows so captured tasks can be refined after
+  initial creation.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-TASK-DETAILS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - .aegis/
+tickets:
+  - TG-TASK-DETAILS-001
+  - TG-TASK-DETAILS-002
+depends_on_epics:
+  - TG-FOUNDATION
+  - TG-INBOX
+  - TG-WEEK
+  - TG-PROJECTS
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

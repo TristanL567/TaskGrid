@@ -1,0 +1,40 @@
+epic_id: TG-EPIC-PIPELINE
+ticket_id: TG-EPIC-PIPELINE-003
+checkpoint_type: human_checkpoint
+timestamp: 2026-06-02T08:39:54Z
+planner_decision: paused_for_human_approval
+master_agent_report_status: completed
+validator_result: approved
+commit_required: false
+commit_hash: null
+completion_gate:
+  ticket_envelope_present: true
+  exactly_one_ticket_executed: true
+  orchestration_loop_preserved: true
+  validator_approved: true
+  completion_report_present: true
+  changed_files_within_allowed_areas: true
+  must_not_touch_preserved: true
+summary: >
+  TG-EPIC-PIPELINE-003 added editable meta group management on the Epics
+  surface, wired forms and filters to saved meta groups, preserved readable
+  labels for renamed or retired groups, and documented the behavior in README.
+changed_files:
+  - README.md
+  - index.html
+  - src/app.js
+  - src/domain.js
+  - src/storage.js
+  - styles/app.css
+  - epics/TG-EPIC-PIPELINE/checkpoint-summaries/TG-EPIC-PIPELINE-003.md
+verification:
+  - command: node --check src\app.js
+    result: passed
+  - command: node --check src\domain.js
+    result: passed
+  - command: node --check src\storage.js
+    result: passed
+  - command: browser smoke at http://127.0.0.1:4173/index.html
+    result: passed; meta group controls and filters rendered, no console errors, no horizontal overflow
+blockers: []
+next_required_decision: human approval required before TG-EPIC-PIPELINE-004 dispatch

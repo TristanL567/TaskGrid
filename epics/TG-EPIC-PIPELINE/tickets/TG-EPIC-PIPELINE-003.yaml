@@ -1,0 +1,65 @@
+ticket_id: TG-EPIC-PIPELINE-003
+dispatched_by: master-planner
+goal: Add editable meta groups and align Epics, tickets, calendar items, and ideas with those groups.
+dependencies:
+  - TG-EPIC-PIPELINE-002 completed
+business_context: The user wants work organized by broad contexts such as academic and private, but those categories must be configurable.
+user_or_operator_outcome: The user can define their own meta groups and assign Epics and related work to them.
+design_concept: Meta groups are top-level personal contexts that cut across Epics, tickets, custom calendar entries, and creative ideas.
+architecture_boundary: Changes belong to domain defaults, group management UI, assignment controls, filters, styles, docs, and this epic workspace.
+success_signal: Meta groups can be created, edited, used in filters, and assigned consistently across major work objects.
+tradeoffs_or_constraints:
+  - Preserve default groups for first-run usability.
+  - Do not make group editing destructive when records already reference a group.
+  - Keep management UI compact and operational.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+requirements:
+  - Add UI to define, rename, and retire meta groups.
+  - Keep default meta groups such as Academic, Private, and Work for new users.
+  - Ensure Epics and ticket/custom-entry forms use editable meta groups rather than hard-coded assumptions.
+  - Add filters or visual grouping by meta group where it improves scanning.
+  - Document meta group behavior and safe handling of retired groups.
+non_goals:
+  - Do not add nested group hierarchies.
+  - Do not add sharing, permissions, or accounts.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - User can add and rename a meta group.
+  - Epics can be assigned to user-defined meta groups.
+  - Filters/options update after group changes.
+  - Existing records keep a readable group label if a group is retired or renamed.
+manual_verification_required: true
+manual_verification_steps:
+  - Create a new meta group.
+  - Assign an Epic to it.
+  - Rename the group and confirm the Epic remains readable.
+  - Refresh and confirm group configuration persists.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-EPIC-PIPELINE/
+completion_report_required: true

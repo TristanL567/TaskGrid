@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskGrid</title>
+    <link rel="stylesheet" href="styles/app.css?v=tg-epic-pipeline-005">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">TG</span>
+          <div>
+            <h1>TaskGrid</h1>
+            <p>Local planner</p>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Views">
+          <button class="nav-item is-active" type="button" data-view="inbox">Inbox</button>
+          <button class="nav-item" type="button" data-view="week">Calendar</button>
+          <button class="nav-item" type="button" data-view="projects">Epics</button>
+          <button class="nav-item" type="button" data-view="ideas">Ideas</button>
+        </nav>
+        <section class="backup-panel" aria-labelledby="backup-title">
+          <h2 id="backup-title">Backup</h2>
+          <button class="secondary-action" type="button" id="export-data">Export JSON</button>
+          <label class="file-action">
+            Import JSON
+            <input id="import-data" type="file" accept="application/json,.json">
+          </label>
+          <p id="backup-message" class="backup-message" role="status" aria-live="polite"></p>
+          <section class="storage-status" aria-labelledby="storage-status-title">
+            <h3 id="storage-status-title">Storage status</h3>
+            <div id="storage-status" aria-live="polite"></div>
+          </section>
+          <section class="snapshot-recovery" aria-labelledby="snapshot-recovery-title">
+            <h3 id="snapshot-recovery-title">Recovery</h3>
+            <div id="snapshot-list" class="snapshot-list" aria-live="polite"></div>
+          </section>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="view is-active" id="view-inbox" aria-labelledby="inbox-title">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Default workspace</p>
+              <h2 id="inbox-title">Inbox</h2>
+            </div>
+            <div class="header-actions" role="group" aria-label="Create item">
+              <button class="primary-action" type="button" data-open-panel="task">New Task</button>
+              <button class="secondary-action" type="button" data-open-panel="idea">New Idea</button>
+            </div>
+          </header>
+
+          <div class="inbox-layout">
+            <section class="capture-panel" id="task-panel" aria-labelledby="task-form-title">
+              <h3 id="task-form-title">New Task</h3>
+              <form id="task-form" class="stacked-form">
+                <label>
+                  Title
+                  <input name="title" required autocomplete="off" data-required-message="Add a task title before saving.">
+                </label>
+                <label>
+                  Group
+                  <select name="group"></select>
+                </label>
+                <label>
+                  Priority
+                  <select name="priority"></select>
+                </label>
+                <label>
+                  Status
+                  <select name="status"></select>
+                </label>
+                <label>
+                  Epic
+                  <input name="project" list="project-options" autocomplete="off" placeholder="Optional">
+                </label>
+                <label>
+                  Date
+                  <input name="date" type="date">
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" autocomplete="off" placeholder="research, admin">
+                </label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">Add Task</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="capture-panel is-hidden" id="idea-panel" aria-labelledby="idea-form-title">
+              <h3 id="idea-form-title">New Idea</h3>
+              <form id="idea-form" class="stacked-form">
+                <label>
+                  Title
+                  <input name="title" required autocomplete="off" data-required-message="Add an idea title before saving.">
+                </label>
+                <label>
+                  Group
+                  <select name="group"></select>
+                </label>
+                <label>
+                  Epic
+                  <input name="project" list="project-options" autocomplete="off" placeholder="Optional">
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" autocomplete="off" placeholder="concept, writing">
+                </label>
+                <label>
+                  Markdown
+                  <textarea name="body" rows="8" placeholder="Capture the loose idea here..."></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">Add Idea</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="mixed-list" aria-labelledby="mixed-inbox-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Unscheduled</p>
+                  <h3 id="mixed-inbox-title">Tasks and Ideas</h3>
+                </div>
+                <div class="section-controls">
+                  <label class="compact-filter">
+                    Epic
+                    <select id="inbox-filter-project"></select>
+                  </label>
+                  <button class="text-action" type="button" id="clear-demo">Reset local data</button>
+                </div>
+              </div>
+              <div id="inbox-list" class="card-list" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-week" aria-labelledby="week-title">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Planning</p>
+              <h2 id="week-title">Calendar</h2>
+            </div>
+            <div class="header-actions" role="group" aria-label="Calendar navigation">
+              <button class="secondary-action" type="button" id="previous-week">Previous</button>
+              <button class="secondary-action" type="button" id="current-week">Today</button>
+              <button class="secondary-action" type="button" id="next-week">Next</button>
+            </div>
+          </header>
+
+          <section class="week-toolbar" aria-label="Calendar filters">
+            <div>
+              <p class="eyebrow">Selected dates</p>
+              <h3 id="week-range">This week</h3>
+            </div>
+            <label>
+              Group
+              <select id="week-filter-group"></select>
+            </label>
+            <label>
+              Status
+              <select id="week-filter-status"></select>
+            </label>
+            <label>
+              Priority
+              <select id="week-filter-priority"></select>
+            </label>
+            <label>
+              Epic
+              <select id="week-filter-project"></select>
+            </label>
+          </section>
+
+          <section class="calendar-entry-panel" aria-labelledby="calendar-entry-title">
+            <div>
+              <p class="eyebrow">Custom calendar entry</p>
+              <h3 id="calendar-entry-title">Standalone entry</h3>
+            </div>
+            <form id="calendar-entry-form" class="calendar-entry-form">
+              <label>
+                Title
+                <input name="title" required autocomplete="off" data-required-message="Add an entry title before saving.">
+              </label>
+              <label>
+                Date
+                <input name="date" type="date" required data-required-message="Choose a date before saving.">
+              </label>
+              <label>
+                Group
+                <select name="group"></select>
+              </label>
+              <label>
+                Notes
+                <input name="notes" autocomplete="off" placeholder="Optional">
+              </label>
+              <button class="secondary-action" type="submit">Add Entry</button>
+            </form>
+          </section>
+
+          <div class="week-grid" id="week-grid" aria-label="Calendar days">
+          </div>
+
+          <details class="overdue-panel" aria-labelledby="overdue-title">
+            <summary class="carry-summary">
+              <div>
+                <p class="eyebrow">Carry-forward</p>
+                <h3 id="overdue-title">Overdue</h3>
+              </div>
+              <span id="overdue-count" class="count-pill">0</span>
+            </summary>
+            <div id="overdue-list" class="week-task-list"></div>
+          </details>
+        </section>
+
+        <section class="view" id="view-projects" aria-labelledby="projects-title">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Execution</p>
+              <h2 id="projects-title">Epics</h2>
+            </div>
+            <div class="header-actions">
+              <button class="primary-action" type="button" id="new-project-toggle">New Epic</button>
+            </div>
+          </header>
+
+          <section class="epic-layer-box" aria-labelledby="epic-layer-title">
+            <div>
+              <p class="eyebrow">Metaproject layer</p>
+              <h3 id="epic-layer-title">Epics</h3>
+            </div>
+            <p>Each Epic owns its pipeline stage, goal, meta group, deadline, and subordinate typed items. Idea-type Epic items stay separate from the Ideas library.</p>
+          </section>
+
+          <section class="meta-group-panel" aria-labelledby="meta-group-title">
+            <div>
+              <p class="eyebrow">Meta groups</p>
+              <h3 id="meta-group-title">Groups</h3>
+            </div>
+            <form id="meta-group-form" class="meta-group-form">
+              <input name="name" autocomplete="off" placeholder="New group name" required data-required-message="Add a group name before saving.">
+              <button class="secondary-action" type="submit">Add Group</button>
+            </form>
+            <div id="meta-group-list" class="meta-group-list" aria-live="polite"></div>
+          </section>
+
+          <section class="ticket-taxonomy" aria-labelledby="ticket-taxonomy-title">
+            <div>
+              <p class="eyebrow">Ticket taxonomy</p>
+              <h3 id="ticket-taxonomy-title">Epic ticket types</h3>
+            </div>
+            <div id="ticket-taxonomy-list" class="taxonomy-list"></div>
+          </section>
+
+          <section class="epic-toolbar" aria-label="Epic filters">
+            <label>
+              Meta group
+              <select id="projects-filter-group"></select>
+            </label>
+          </section>
+
+          <div class="projects-layout">
+            <section class="capture-panel is-hidden" id="project-panel" aria-labelledby="project-form-title">
+              <h3 id="project-form-title">New Epic</h3>
+              <form id="project-form" class="stacked-form">
+                <label>
+                  Title
+                  <input name="title" required autocomplete="off" data-required-message="Add an epic title before saving.">
+                </label>
+                <label>
+                  Goal
+                  <textarea name="goal" rows="3" required placeholder="Define the outcome this epic should reach." data-required-message="Add an epic goal before saving."></textarea>
+                </label>
+                <label>
+                  Deadline
+                  <input name="deadline" type="date">
+                </label>
+                <label>
+                  Group
+                  <select name="group"></select>
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" autocomplete="off" placeholder="launch, research">
+                </label>
+                <label>
+                  Markdown notes
+                  <textarea name="notes" rows="6" placeholder="Capture scope, decisions, and next moves..."></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">Add Epic</button>
+                  <button class="secondary-action" type="button" id="cancel-project">Cancel</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="projects-board" aria-label="Epic stages">
+              <div id="projects-kanban" class="kanban-board" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-ideas" aria-labelledby="ideas-title">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow">Creative capture</p>
+              <h2 id="ideas-title">Ideas</h2>
+            </div>
+            <div class="header-actions">
+              <button class="primary-action" type="button" id="new-idea-toggle">New Idea</button>
+            </div>
+          </header>
+
+          <div class="ideas-layout">
+            <section class="capture-panel is-hidden" id="ideas-panel" aria-labelledby="ideas-form-title">
+              <h3 id="ideas-form-title">New Idea</h3>
+              <form id="ideas-form" class="stacked-form">
+                <label>
+                  Title
+                  <input name="title" required autocomplete="off" data-required-message="Add an idea title before saving.">
+                </label>
+                <label>
+                  Status
+                  <select name="status"></select>
+                </label>
+                <label>
+                  Group
+                  <select name="group"></select>
+                </label>
+                <label>
+                  Linked epic
+                  <input name="project" list="project-options" autocomplete="off" placeholder="Optional">
+                </label>
+                <label>
+                  Promotion path
+                  <select name="promotionPath">
+                    <option value="explore">Explore</option>
+                    <option value="link-epic">Link to Epic</option>
+                    <option value="promote-ticket">Promote to idea ticket</option>
+                  </select>
+                </label>
+                <label>
+                  Tags
+                  <input name="tags" autocomplete="off" placeholder="concept, writing">
+                </label>
+                <label>
+                  Markdown
+                  <textarea name="body" rows="18" placeholder="Capture the loose idea here..."></textarea>
+                </label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">Add Idea</button>
+                  <button class="secondary-action" type="button" id="cancel-ideas-form">Cancel</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="ideas-library" aria-labelledby="ideas-library-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Markdown library</p>
+                  <h3 id="ideas-library-title">All Ideas</h3>
+                </div>
+                <span id="ideas-count" class="count-pill">0</span>
+              </div>
+              <div class="ideas-toolbar" aria-label="Idea filters">
+                <label>
+                  Search
+                  <input id="idea-filter-search" autocomplete="off" placeholder="Title, tag, markdown">
+                </label>
+                <label>
+                  Status
+                  <select id="idea-filter-status"></select>
+                </label>
+                <label>
+                  Group
+                  <select id="idea-filter-group"></select>
+                </label>
+                <label>
+                  Epic
+                  <select id="idea-filter-project"></select>
+                </label>
+                <label>
+                  Tag
+                  <select id="idea-filter-tag"></select>
+                </label>
+                <label>
+                  Sort
+                  <select id="idea-sort-order">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="title">Title</option>
+                    <option value="project">Epic</option>
+                  </select>
+                </label>
+              </div>
+              <div id="ideas-list" class="card-list idea-library-list" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="detail-dialog" id="task-detail-dialog" aria-labelledby="task-detail-title">
+      <form id="task-detail-form" class="detail-form">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow">Task details</p>
+            <h2 id="task-detail-title">Edit task</h2>
+          </div>
+          <button class="icon-action" type="button" id="task-detail-close" aria-label="Close task details">x</button>
+        </div>
+
+        <div class="detail-grid">
+          <label class="detail-wide">
+            Title
+            <input name="title" required autocomplete="off" data-required-message="Add a task title before saving.">
+          </label>
+          <label>
+            Group
+            <select name="group"></select>
+          </label>
+          <label>
+            Priority
+            <select name="priority"></select>
+          </label>
+          <label>
+            Status
+            <select name="status"></select>
+          </label>
+          <label>
+            Date
+            <input name="date" type="date">
+          </label>
+          <label class="detail-wide">
+            Epic
+            <input name="project" list="project-options" autocomplete="off" placeholder="Optional">
+          </label>
+          <label class="detail-wide">
+            Tags
+            <input name="tags" autocomplete="off" placeholder="research, admin">
+          </label>
+          <label class="detail-wide">
+            Status note
+            <textarea name="notes" rows="7" placeholder="Capture decisions, blockers, and next steps..."></textarea>
+          </label>
+        </div>
+
+        <div class="detail-actions">
+          <button class="secondary-action" type="button" id="task-detail-cancel">Cancel</button>
+          <button class="primary-action" type="submit">Save Task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="detail-dialog idea-detail-dialog" id="idea-detail-dialog" aria-labelledby="idea-detail-title">
+      <form id="idea-detail-form" class="detail-form">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow">Idea details</p>
+            <h2 id="idea-detail-title">Edit idea</h2>
+          </div>
+          <button class="icon-action" type="button" id="idea-detail-close" aria-label="Close idea details">x</button>
+        </div>
+
+        <div class="detail-grid idea-detail-grid">
+          <label class="detail-wide">
+            Title
+            <input name="title" required autocomplete="off" data-required-message="Add an idea title before saving.">
+          </label>
+          <label>
+            Status
+            <select name="status"></select>
+          </label>
+          <label>
+            Group
+            <select name="group"></select>
+          </label>
+          <label>
+            Linked epic
+            <input name="project" list="project-options" autocomplete="off" placeholder="Optional">
+          </label>
+          <label>
+            Promotion path
+            <select name="promotionPath">
+              <option value="explore">Explore</option>
+              <option value="link-epic">Link to Epic</option>
+              <option value="promote-ticket">Promote to idea ticket</option>
+            </select>
+          </label>
+          <label class="detail-wide">
+            Tags
+            <input name="tags" autocomplete="off" placeholder="concept, writing">
+          </label>
+          <label class="detail-wide">
+            Markdown
+            <textarea name="body" rows="18" placeholder="Capture the loose idea here..."></textarea>
+          </label>
+          <section class="idea-review-pane" aria-labelledby="idea-review-title">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h3 id="idea-review-title">Markdown review</h3>
+            </div>
+            <div id="idea-detail-preview" class="markdown-preview idea-detail-preview"></div>
+          </section>
+        </div>
+
+        <div class="detail-actions">
+          <button class="secondary-action" type="button" id="idea-detail-promote">Promote to Idea Ticket</button>
+          <button class="secondary-action" type="button" id="idea-detail-cancel">Cancel</button>
+          <button class="primary-action" type="submit">Save Idea</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="src/domain.js?v=tg-epic-pipeline-005"></script>
+    <datalist id="project-options"></datalist>
+    <script src="src/storage.js?v=tg-epic-pipeline-005"></script>
+    <script src="src/app.js?v=tg-epic-pipeline-005"></script>
+  </body>
+</html>

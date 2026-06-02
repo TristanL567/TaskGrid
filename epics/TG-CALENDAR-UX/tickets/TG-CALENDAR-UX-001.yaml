@@ -1,0 +1,47 @@
+ticket_id: TG-CALENDAR-UX-001
+dispatched_by: master-planner
+goal: Rename Week to Calendar and make the calendar day grid the primary visible planning surface.
+dependencies:
+  - TG-POLISH completed
+business_context: TaskGrid should feel like a real planning tool, not a cramped calendar or form collection.
+user_or_operator_outcome: The user sees a clear Calendar view with larger day columns and carry-forward information available without dominating the first screen.
+design_concept: Prioritize the seven-day calendar grid and move overdue/carry-forward into a compact secondary control or collapsible section below/after the main planning controls.
+architecture_boundary: Changes belong to Calendar/Week markup, labels, styles, rendering code, README, and this epic workspace.
+success_signal: The navigation and heading say Calendar, the day columns have more usable space, and carry-forward is no longer displayed prominently before the calendar grid.
+tradeoffs_or_constraints:
+  - Preserve the current no-build local HTML app.
+  - Keep overdue/carry-forward accessible; do not remove the feature.
+  - Avoid broad redesign outside the Calendar view.
+allowed_areas:
+  - epics/TG-CALENDAR-UX/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Rename visible Week labels to Calendar where user-facing.
+  - Move carry-forward/overdue content out of the immediate always-expanded top section.
+  - Increase usable day-column size and improve calendar scanability.
+  - Keep filters, previous/today/next navigation, and overdue task access working.
+non_goals:
+  - Do not add external calendar integration.
+  - Do not add a build system or dependency.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Navigation and view title show Calendar.
+  - Calendar day columns are visibly larger/more usable than before.
+  - Carry-forward is hidden/collapsed or positioned as secondary by default while still accessible.
+  - Syntax checks pass.
+manual_verification_required: true
+manual_verification_steps:
+  - Open the Calendar view and confirm the day grid is the primary visible surface.
+  - Confirm carry-forward can still be opened or viewed.
+  - Confirm filters and week navigation still render.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

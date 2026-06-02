@@ -1,0 +1,39 @@
+ticket_id: TG-CONVERSION-CALENDAR-BUGS-001
+dispatched_by: master-planner
+goal: Fix idea Convert to Task and Convert to Project actions so they visibly create the target records.
+dependencies:
+  - TG-PROJECTS-UX completed
+business_context: Idea conversion is a core bridge from loose capture to executable planning.
+user_or_operator_outcome: The user can convert an idea and immediately see the resulting task or project in the correct planning surface.
+design_concept: Preserve the source idea while recording conversion metadata and giving clear UI feedback.
+architecture_boundary: Changes belong to idea card rendering, conversion handlers, app state handling, README, and this epic workspace.
+success_signal: Conversion buttons create exactly one target record per click and route/render so the result is visible.
+tradeoffs_or_constraints:
+  - Do not delete source ideas automatically.
+  - Avoid duplicate target records from repeated conversion clicks.
+allowed_areas:
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Convert to Task creates or reuses one task linked to the idea.
+  - Convert to Project creates or reuses one project linked to the idea.
+  - Store enough metadata on the source idea to prevent repeated duplicate conversions.
+  - Show/route the user to the relevant result.
+non_goals:
+  - Do not remove source ideas.
+  - Do not add backend sync.
+acceptance_criteria:
+  - Conversion actions are idempotent per idea/target type.
+  - Source idea remains in Ideas.
+  - Created task/project is persisted.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

@@ -1,0 +1,43 @@
+epic_id: TG-DATA-SAFETY
+goal: >
+  Prevent local TaskGrid data from being silently lost during development,
+  validation, import, reset, or origin changes, and give the user a recoverable
+  path when browser-local data disappears.
+branch: codex-tg-data-safety
+base: main
+autonomy_policy: checkpointed
+human_checkpoint_tickets:
+  - TG-DATA-SAFETY-001
+epic_allowed_areas:
+  - epics/TG-DATA-SAFETY/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+tickets:
+  - TG-DATA-SAFETY-001
+  - TG-DATA-SAFETY-002
+  - TG-DATA-SAFETY-003
+depends_on_epics:
+  - TG-BACKUP
+  - TG-CONVERSION-CALENDAR-BUGS
+merge_policy:
+  strategy: no_merge_requested
+  base: main
+  requires_epic_validator: true
+  requires_human_approval: true

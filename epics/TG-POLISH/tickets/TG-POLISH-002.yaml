@@ -1,0 +1,59 @@
+ticket_id: TG-POLISH-002
+dispatched_by: master-planner
+goal: Polish responsive layout, keyboard flow, and accessibility.
+dependencies:
+  - TG-POLISH-001 completed
+business_context: The MVP is PC-first but should still be comfortable in varied browser sizes and accessible enough for repeated daily use.
+user_or_operator_outcome: The user can navigate and operate TaskGrid cleanly on desktop and narrower browser widths.
+design_concept: Keep the interface dense and work-focused while making controls predictable, readable, and keyboard-friendly.
+architecture_boundary: Changes belong to semantic markup, responsive styles, focus states, accessible labels, README, and this epic workspace.
+success_signal: Core views work at desktop and mobile-width browser sizes without overlapping text or unusable controls.
+tradeoffs_or_constraints:
+  - Do not redesign the product into a landing page.
+  - Preserve the local-first no-build MVP.
+baseline_scope_context:
+  - Completed epic paths are planner-owned baseline context and must not be modified by this ticket.
+allowed_areas:
+  - epics/TG-POLISH/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - .aegis/
+requirements:
+  - Improve responsive behavior for navigation, forms, Week columns, and Kanban columns.
+  - Ensure interactive controls have accessible labels or visible text.
+  - Add clear focus states.
+  - Check that text does not overlap or overflow key controls.
+non_goals:
+  - Do not add a design system dependency.
+  - Do not add animations unless they serve usability.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Inbox, Week, Projects, and Ideas remain usable at desktop and narrow widths.
+  - Keyboard focus is visible on interactive controls.
+  - Form controls are labeled.
+  - No obvious text overlap appears in primary views.
+manual_verification_required: true
+manual_verification_steps:
+  - Inspect primary views at desktop width.
+  - Inspect primary views at narrow/mobile width.
+  - Tab through navigation and forms and confirm focus visibility.
+  - Confirm labels are present for core controls.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-POLISH/
+completion_report_required: true
+

@@ -1,0 +1,62 @@
+ticket_id: TG-IDEAS-001
+dispatched_by: master-planner
+goal: Build the dedicated Ideas library view.
+dependencies:
+  - TG-FOUNDATION completed
+  - TG-INBOX completed
+  - TG-PROJECTS completed
+business_context: TaskGrid needs a space for loose creative material that is more capable than the mixed Inbox but still lightweight.
+user_or_operator_outcome: The user can browse all ideas in a dedicated section, read markdown previews, and keep ideas distinct from executable tasks.
+design_concept: Ideas are creative notes that can be organized without forcing them into task or calendar structure too early.
+architecture_boundary: Changes belong to the Ideas UI, idea rendering, filters, local persistence integration, styles, README, and this epic workspace.
+success_signal: The Ideas view lists existing ideas, supports creating new ideas, and preserves markdown-backed idea content after refresh.
+tradeoffs_or_constraints:
+  - Keep ideas lightweight; do not build a full document editor.
+  - Preserve the mixed Inbox behavior while adding the dedicated Ideas section.
+baseline_scope_context:
+  - The repository already contains uncommitted planner and implementation artifacts from completed epics on the shared branch.
+  - Pre-existing paths under .aegis/, epics/TG-FOUNDATION/, epics/TG-INBOX/, epics/TG-WEEK/, and epics/TG-PROJECTS/ are planner-owned baseline context.
+  - TG-IDEAS workers and validators must treat those baseline paths as must-not-modify, not as automatically ticket-owned changed files.
+allowed_areas:
+  - epics/TG-IDEAS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - .aegis/
+requirements:
+  - Replace the Ideas placeholder with a dedicated Ideas library.
+  - Show idea cards with title, tags, linked project, markdown preview, and status where available.
+  - Reuse existing idea records from localStorage.
+  - Add a New Idea flow in the Ideas section.
+  - Persist new and edited idea content in localStorage.
+non_goals:
+  - Do not implement idea-to-task or idea-to-project conversion here.
+  - Do not add cloud sync, accounts, collaboration, or rich-text editing.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Ideas view renders all stored ideas.
+  - New Idea creates a persisted idea card from the Ideas view.
+  - Markdown preview is visible for idea content.
+  - Refreshing preserves created ideas.
+  - Inbox and Projects views still render.
+manual_verification_required: true
+manual_verification_steps:
+  - Open the app and navigate to Ideas.
+  - Create one markdown idea.
+  - Refresh and confirm the idea persists in Ideas.
+  - Confirm the same idea still appears appropriately in the mixed Inbox if unsorted.
+  - Confirm Inbox and Projects still render.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-IDEAS/
+completion_report_required: true
+

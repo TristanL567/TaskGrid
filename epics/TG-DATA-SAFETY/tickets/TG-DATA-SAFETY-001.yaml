@@ -1,0 +1,62 @@
+ticket_id: TG-DATA-SAFETY-001
+dispatched_by: master-planner
+goal: Document and expose TaskGrid storage provenance so data loss can be diagnosed before any recovery or overwrite action.
+dependencies: []
+business_context: TaskGrid is local-first, so user trust depends on understanding which browser origin/profile owns the stored state.
+user_or_operator_outcome: The user can see whether data belongs to the current origin, whether the app is using an empty state, and what storage key is active.
+design_concept: Make storage state inspectable without turning the app into a developer console.
+architecture_boundary: Changes belong to storage helpers, backup/status UI, README, and this epic workspace.
+success_signal: The app can report current origin, storage key, last saved timestamp, record counts, and whether the loaded state came from storage or from a fresh default.
+tradeoffs_or_constraints:
+  - Keep the feature local-only and client-side.
+  - Do not collect or transmit user data.
+  - Do not add a backend, account system, or sync.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-DATA-SAFETY/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+requirements:
+  - Add a storage status surface that shows current origin, storage key, state source, last saved timestamp when available, and counts for tasks, ideas, projects, groups, and project stages.
+  - Extend saved state metadata to include a last saved timestamp without breaking existing localStorage records.
+  - Detect absent, malformed, or empty storage distinctly enough for the UI to explain the current state.
+  - Document browser-origin storage behavior, including the difference between 127.0.0.1, localhost, file URLs, and different ports.
+non_goals:
+  - Do not implement automatic backups in this ticket.
+  - Do not implement restore/import changes in this ticket.
+  - Do not attempt to recover already-lost browser profile data.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Storage status is visible from the existing app UI without browser devtools.
+  - The status distinguishes fresh default state from stored state.
+  - Record counts match the loaded state.
+  - README explains why data can disappear when the app is opened under a different origin/profile.
+manual_verification_required: true
+manual_verification_steps:
+  - Open the app at the served localhost URL and confirm the storage status shows the expected origin and key.
+  - Reset or clear storage and confirm the status explains that a fresh default state is loaded.
+  - Create one idea and confirm the idea count and last saved timestamp update.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-DATA-SAFETY/
+completion_report_required: true

@@ -1,0 +1,103 @@
+status: completed
+summary: >
+  Remediation confirmed the implemented Projects Kanban dashboard is present in
+  TG-PROJECTS-owned files and added this completion report to fix the
+  report-envelope mismatch. No baseline planner paths were modified.
+artifacts:
+  ticket_output:
+    - README.md
+    - index.html
+    - src/app.js
+    - src/domain.js
+    - src/storage.js
+    - styles/app.css
+  remediation_output:
+    - epics/TG-PROJECTS/completion-report.yaml
+  tg_projects_planner_artifacts:
+    - epics/TG-PROJECTS/envelope.yaml
+    - epics/TG-PROJECTS/ledger.md
+    - epics/TG-PROJECTS/tickets/TG-PROJECTS-001.yaml
+  pre_existing_baseline_artifacts_not_ticket_output:
+    - .aegis/
+    - epics/TG-FOUNDATION/
+    - epics/TG-INBOX/
+    - epics/TG-WEEK/
+findings:
+  - >
+    Manual browser verification steps were not executed in this remediation
+    pass; validator or human should still perform the ticket's required manual
+    create, move, refresh, Inbox, and Week checks.
+  - >
+    The exact git diff command reports the tracked README change; untracked
+    TG-PROJECTS-owned app and epic files are identified separately by scope in
+    this report.
+next_recommended_role: validator
+changed_files:
+  ticket_output:
+    - README.md
+    - index.html
+    - src/app.js
+    - src/domain.js
+    - src/storage.js
+    - styles/app.css
+  remediation_output:
+    - epics/TG-PROJECTS/completion-report.yaml
+  tg_projects_planner_artifacts:
+    - epics/TG-PROJECTS/envelope.yaml
+    - epics/TG-PROJECTS/ledger.md
+    - epics/TG-PROJECTS/tickets/TG-PROJECTS-001.yaml
+  excluded_pre_existing_baseline_artifacts:
+    - .aegis/
+    - epics/TG-FOUNDATION/
+    - epics/TG-INBOX/
+    - epics/TG-WEEK/
+verification:
+  commands:
+    - command: node --check src\app.js
+      result: passed
+      exit_code: 0
+    - command: node --check src\domain.js
+      result: passed
+      exit_code: 0
+    - command: node --check src\storage.js
+      result: passed
+      exit_code: 0
+    - command: git diff -- README.md index.html src/ styles/ epics/TG-PROJECTS/
+      result: passed
+      exit_code: 0
+      note: >
+        Output showed the tracked README.md diff. Git does not include
+        untracked files in this diff output.
+  scope_check:
+    result: passed
+    note: >
+      Remediation changed only epics/TG-PROJECTS/completion-report.yaml.
+      Pre-existing .aegis/, TG-FOUNDATION, TG-INBOX, and TG-WEEK baseline
+      paths remain outside ticket output and were not modified.
+  functional_review:
+    result: passed_by_code_inspection
+    evidence:
+      - Project stages are sourced from shared domain defaults.
+      - The Projects view renders Planned, Active, Critical, On Hold, Validation, Done, and Dropped columns.
+      - The New Project form captures title, goal, deadline, group, tags, and markdown notes.
+      - Project cards render title, goal, deadline, task count, idea count, and group.
+      - Stage changes use a manual select control and save to localStorage.
+  manual_verification:
+    required: true
+    performed: false
+    remaining_steps:
+      - Open the app and create one project.
+      - Move that project to another stage and refresh.
+      - Confirm the card remains in the selected stage.
+      - Confirm existing Inbox and Week views still render.
+human_readability:
+  concise: true
+  unnecessary_elements_removed: true
+  abstraction_added: false
+  abstraction_rationale: null
+  diff_summary: >
+    The remediation added a scoped completion report that preserves the existing
+    Projects Kanban implementation and separates TG-PROJECTS ticket output from
+    planner-owned baseline artifacts.
+  layer_touched: meta
+  layer_separation_preserved: true

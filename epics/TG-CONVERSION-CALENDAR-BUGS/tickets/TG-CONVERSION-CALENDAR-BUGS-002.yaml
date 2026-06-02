@@ -1,0 +1,39 @@
+ticket_id: TG-CONVERSION-CALENDAR-BUGS-002
+dispatched_by: master-planner
+goal: Fix Inbox so ideas do not appear multiple times or appear after they are already assigned/converted.
+dependencies:
+  - TG-CONVERSION-CALENDAR-BUGS-001 completed
+business_context: Inbox should be a triage surface for loose/unassigned material, not a duplicate of the Ideas library.
+user_or_operator_outcome: The user sees each loose idea once in Inbox, and assigned/converted ideas stay in Ideas rather than cluttering Inbox.
+design_concept: Treat Inbox ideas as unassigned, unconverted capture items only.
+architecture_boundary: Changes belong to Inbox rendering/filtering, idea metadata handling, README, and this epic workspace.
+success_signal: Inbox displays only one card per loose idea and excludes ideas that have a project or conversion metadata.
+tradeoffs_or_constraints:
+  - Keep the Ideas library as the complete idea archive.
+  - Preserve project filtering for tasks and any remaining loose ideas.
+allowed_areas:
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+requirements:
+  - Deduplicate mixed Inbox items defensively.
+  - Hide assigned ideas from Inbox.
+  - Hide converted ideas from Inbox.
+  - Keep unassigned, unconverted ideas visible once.
+non_goals:
+  - Do not remove ideas from the Ideas view.
+  - Do not change storage keys.
+acceptance_criteria:
+  - Inbox no longer shows multiple cards for one idea.
+  - Idea assigned to a project is not shown in Inbox.
+  - Converted idea is not shown in Inbox.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+completion_report_required: true

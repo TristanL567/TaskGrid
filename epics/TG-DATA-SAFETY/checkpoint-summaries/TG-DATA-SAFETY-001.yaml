@@ -1,0 +1,42 @@
+epic_id: TG-DATA-SAFETY
+ticket_id: TG-DATA-SAFETY-001
+checkpoint_type: human_checkpoint
+timestamp: 2026-06-01T17:57:57Z
+planner_decision: paused_for_human_approval
+master_agent_report_status: completed
+validator_result: approved
+commit_required: false
+commit_hash: null
+completion_gate:
+  ticket_envelope_present: true
+  exactly_one_ticket_executed: true
+  orchestration_loop_preserved: true
+  validator_approved: true
+  completion_report_present: true
+  changed_files_within_allowed_areas: true
+  must_not_touch_preserved: true
+summary: >
+  TG-DATA-SAFETY-001 added in-app storage provenance reporting and README
+  documentation for browser-origin/profile behavior. The Backup sidebar now
+  reports origin, storage key, state source, last saved timestamp, and record
+  counts. Storage metadata now includes lastSavedAt while preserving legacy
+  compatibility. Manual browser checks covered fresh default, idea-count update,
+  reset, malformed storage, and stored-empty storage states.
+changed_files:
+  - README.md
+  - index.html
+  - src/app.js
+  - src/domain.js
+  - src/storage.js
+  - styles/app.css
+verification:
+  - command: node --check src\app.js
+    result: passed
+  - command: node --check src\domain.js
+    result: passed
+  - command: node --check src\storage.js
+    result: passed
+  - command: git diff -- README.md index.html src/ styles/ epics/TG-DATA-SAFETY/
+    result: passed_by_master_agent; planner observed tracked diff only for README because app files are untracked in this worktree
+blockers: []
+next_required_decision: human approval required before TG-DATA-SAFETY-002 dispatch

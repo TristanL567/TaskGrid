@@ -1,0 +1,30 @@
+epic_id: TG-WEEK
+goal: >
+  Deliver the weekly master planner with seven day columns, dated task
+  placement, overdue carry-forward visibility, and basic planning filters.
+branch: codex-tg-foundation-inbox
+base: main
+autonomy_policy: autonomous_until_error
+human_checkpoint_tickets: []
+epic_allowed_areas:
+  - epics/TG-WEEK/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+epic_must_not_touch:
+  - .git/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - .aegis/
+tickets:
+  - TG-WEEK-001
+depends_on_epics:
+  - TG-FOUNDATION
+  - TG-INBOX
+merge_policy:
+  strategy: rebase_then_merge
+  base: main
+  requires_epic_validator: false
+  requires_human_approval: true
+

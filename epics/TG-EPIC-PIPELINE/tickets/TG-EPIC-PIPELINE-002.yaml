@@ -1,0 +1,78 @@
+ticket_id: TG-EPIC-PIPELINE-002
+dispatched_by: master-planner
+goal: Build the Epics Kanban pipeline as the primary project-development board, with Epics as metaproject cards and typed subordinate items.
+dependencies:
+  - TG-EPIC-PIPELINE-001 completed and checkpoint approved
+business_context: The user needs a clear pipeline for developing larger bodies of work from intake through validation and completion.
+user_or_operator_outcome: The user can move Epics through a polished Kanban-style pipeline, then click typed boxes to add user-stories, bugs, features, or ideas directly under an existing Epic.
+design_concept: The board is an Epic-first project pipeline. An Epic is the metaproject container, and user-stories, bugs, features, and ideas are subordinate numbered items attached to that Epic.
+architecture_boundary: Changes belong to Epics view markup, typed item creation, rendering, movement controls, styles, docs, and this epic workspace.
+success_signal: Epics render as visually distinct metaproject cards with subordinate typed item boxes; clicking a type box can create a new subnumbered item under that Epic.
+tradeoffs_or_constraints:
+  - Keep movement manual for now.
+  - Preserve dense scanability on desktop and usable stacking on narrow screens.
+  - Avoid decorative layouts that reduce operational clarity.
+baseline_scope_context:
+  - Existing completed epic directories are planner-owned baseline context and must not be modified.
+allowed_areas:
+  - epics/TG-EPIC-PIPELINE/
+  - README.md
+  - index.html
+  - src/
+  - styles/
+must_not_touch:
+  - .git/
+  - .aegis/
+  - epics/TG-FOUNDATION/
+  - epics/TG-INBOX/
+  - epics/TG-WEEK/
+  - epics/TG-PROJECTS/
+  - epics/TG-IDEAS/
+  - epics/TG-TASK-DETAILS/
+  - epics/TG-LINKING/
+  - epics/TG-BACKUP/
+  - epics/TG-POLISH/
+  - epics/TG-CALENDAR-UX/
+  - epics/TG-PROJECTS-UX/
+  - epics/TG-CONVERSION-CALENDAR-BUGS/
+  - epics/TG-DATA-SAFETY/
+requirements:
+  - Replace the current project board surface with an Epics pipeline board.
+  - Use stage names that fit project development, such as Intake, Shaping, Ready, Building, Validation, Done, and Parked.
+  - Add a visually distinct Epic-only box at the top of the Epics surface or each pipeline context so users understand Epics are the metaproject layer.
+  - Show Epic cards with title, goal, meta group, counts by ticket type, deadline, and stage move controls.
+  - Add clickable typed boxes on each Epic card for user-story, bug, feature, and idea.
+  - Clicking a typed box must let the user add a new item of that type directly to the selected existing Epic.
+  - Store typed items as subordinate Epic items with stable subnumbers, such as E-1.1, E-1.2, or another consistent local numbering scheme tied to the parent Epic.
+  - Render existing subordinate items under their parent Epic with type, subnumber, title, and status.
+  - Preserve the taxonomy definitions from TG-EPIC-PIPELINE-001 and make clear that idea-type Epic items are novel solutions attached to an Epic, distinct from the broader creative Ideas library.
+  - Preserve form workflow for creating and editing Epics.
+  - Update styles so the board feels spacious enough to work in while staying scannable.
+non_goals:
+  - Do not implement editable meta groups in this ticket unless already available from a prior ticket.
+  - Do not implement calendar ticket scheduling in this ticket.
+  - Do not build a full detail editor for subordinate items beyond the minimum needed to create and show them on the Epic card.
+  - Do not replace the broader Ideas creative workspace.
+  - Do not stage, commit, push, or open a pull request.
+acceptance_criteria:
+  - Epics board uses project pipeline stages.
+  - Epic cards can move stages and persist after refresh.
+  - Cards surface useful counts by user-story, bug, feature, and idea where data exists.
+  - A distinct Epic-only box makes the metaproject layer visually clear.
+  - Clicking a user-story, bug, feature, or idea box on an Epic can add a new subordinate item to that Epic.
+  - New subordinate items persist, receive stable Epic-relative subnumbers, and render under the correct parent Epic.
+  - Layout remains usable at desktop and narrow widths.
+manual_verification_required: true
+manual_verification_steps:
+  - Create an Epic with a meta group and deadline.
+  - Use each typed box on the Epic card to add one user-story, bug, feature, and idea.
+  - Confirm each new item appears under the same Epic with an Epic-relative subnumber.
+  - Move the Epic between stages and refresh.
+  - Confirm the Epic and its subordinate items remain in the selected stage after refresh.
+  - Inspect desktop and narrow widths for cutoff or overlap.
+verification_commands:
+  - node --check src\app.js
+  - node --check src\domain.js
+  - node --check src\storage.js
+  - git diff -- README.md index.html src/ styles/ epics/TG-EPIC-PIPELINE/
+completion_report_required: true
